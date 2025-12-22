@@ -37,7 +37,7 @@ data.dir <- "Data/"
 
 ```
 
-### Download Data
+### Download Count and Banding Data
 
 You will need a NatureCounts account and have requested permission to access the data through the R package.
 
