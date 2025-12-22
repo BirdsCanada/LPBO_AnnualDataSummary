@@ -49,10 +49,15 @@ ID = "YOURUSERNAME"
 
 LPBO<-nc_data_dl(collections ="CMMN-DET-LPBO", years= year, fields_set = "extended", username = ID, info = "Date for end of your summary", request_id = req=id)
 
-
 #save a copy of the data in your `Data` directory
-write.csv(LPBO, paste(data.dir, "LPBO_", year, ".csv"), row.names = FALSE)
-LPBO<-read.csv(paste(data.dir, "LPBO_", year, ".csv"))
+write.csv(LPBO, paste(data.dir, "LPBO_DET_", year, ".csv"), row.names = FALSE)
+LPBO_DET<-read.csv(paste(data.dir, "LPBO_DET_", year, ".csv"))
+
+#Download the LPBO banding data
+LPBO_band<-nc_query_table("CmmnLpboBand" , username = "dethier") #ensure your username had access to this table. 
+
+write.csv(LPBO_band, paste(data.dir, "LPBO_Band_", year, ".csv"), row.names = FALSE)
+LPBO_band<-read.csv(paste(data.dir, "LPBO_Band_", year, ".csv"))
 
 ```
 
