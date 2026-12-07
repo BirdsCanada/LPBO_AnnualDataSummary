@@ -1,0 +1,46 @@
+---
+title: "RonData"
+format: html
+editor: visual
+editor_options: 
+  chunk_output_type: console
+---
+
+## Download Data for Ron
+
+Load Libraries
+
+```{r}
+
+library(naturecounts)
+library(tidyverse)
+
+```
+
+Download Data
+
+```{r}
+
+LPBO<-nc_data_dl(collections = "CMMN-DET-LPBO", years=c(2022, 2024), info = "Danielle data check", fields_set = "extended", username = "dethier")
+
+```
+
+Select columns
+
+```{r}
+
+LPBO_clean<-LPBO |> select(SiteCode, survey_year, survey_month, survey_day, SpeciesCode, ObservationCount, ObservationDescriptor, ObservationCount3, ObservationDescriptor3, ObservationCount4, ObservationDescriptor4)
+
+
+```
+
+Add Date and DOY and season
+
+```{r}
+
+LPBO_clean<-LPBO_clean |> format_dates()
+
+LPBO_clean<-LPBO_clean |> mutate(season = ifelse(survey_month<=7, "spring", "fall"))
+
+
+```
